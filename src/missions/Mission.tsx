@@ -2,11 +2,8 @@ import {useEffect,useRef,useState,type Dispatch} from 'react';
 import {Fingerprint,RadioTower,Search,CheckCircle2} from 'lucide-react';
 import {missionDetails,questions,sequences,type MissionState} from './engine';
 import type {GameEvent} from '../game/game';
-<<<<<<< HEAD
 import {MissionTitle} from '../components/MissionTitle';
-=======
 import {useGameAudio} from '../audio/GameAudio';
->>>>>>> 06683cf (feat: add audio functionality for game interactions)
 
 const icons={identity:Fingerprint,memory:RadioTower,mystery:Search};
 type ActiveMemory=Extract<MissionState,{id:'memory';status:'active'}>;
@@ -59,13 +56,8 @@ export function Mission({mission,dispatch}:{mission:MissionState;dispatch:Dispat
     </div>:mission.id==='memory'?<Memory mission={mission} dispatch={dispatch}/>:<div className="space-y-3">
       <p className="eyebrow">{mission.id==='mystery'?'PISTA':'PREGUNTA'} {mission.index+1}/{questions[mission.id].length}</p>
       <h2 className="text-lg font-semibold">{questions[mission.id][mission.index].prompt}</h2>
-<<<<<<< HEAD
-      {questions[mission.id][mission.index].options.map((label,option)=><button className="heist-button secondary text-left" key={option} onClick={()=>dispatch({type:'ANSWER',missionId:mission.id,index:mission.index,option})}>{label}</button>)}
-      {mission.error&&<p role="status" className="retry-feedback rounded border border-amber-500/40 bg-amber-950/40 p-3 text-sm text-amber-200">{questions[mission.id][mission.index].hint}</p>}
-=======
       {questions[mission.id][mission.index].options.map((label,option)=><button className="heist-button secondary text-left" key={option} onClick={()=>{play(option===questions[mission.id][mission.index].correct?'correct':'error');dispatch({type:'ANSWER',missionId:mission.id,index:mission.index,option});}}>{label}</button>)}
-      {mission.error&&<p role="status" className="rounded border border-amber-500/40 bg-amber-950/40 p-3 text-sm text-amber-200">{questions[mission.id][mission.index].hint}</p>}
->>>>>>> 06683cf (feat: add audio functionality for game interactions)
+      {mission.error&&<p role="status" className="retry-feedback rounded border border-amber-500/40 bg-amber-950/40 p-3 text-sm text-amber-200">{questions[mission.id][mission.index].hint}</p>}
     </div>}
   </section>;
 }
