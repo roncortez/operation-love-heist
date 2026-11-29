@@ -35,7 +35,7 @@ export function gameReducer(state:GameState,event:GameEvent):GameState {
     if(event.type==='MISSION_CONTINUE'&&event.missionId===state.missionId&&state.mission.status==='done'){
       return {phase:'chat',completed:[...state.completed,state.missionId],journal,conversation:{...state.conversation,nodeId:nextNode[state.missionId],revealed:0}};
     }
-    if(event.type==='ANSWER'||event.type==='MEMORY_READY'||event.type==='MEMORY_PRESS'||event.type==='MEMORY_RETRY'){
+    if(event.type==='ANSWER'||event.type==='CIRCUIT_ROTATE'||event.type==='CIRCUIT_TIMEOUT'||event.type==='CIRCUIT_RETRY'||event.type==='CIRCUIT_NEXT'){
       const mission=missionReducer(state.mission,event);
       return mission===state.mission?state:{...state,mission,journal};
     }

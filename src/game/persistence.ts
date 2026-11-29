@@ -9,8 +9,8 @@ function isProgressEvent(value:unknown):value is ProgressEvent {
     case 'REVEAL':return typeof e.nodeId==='string'&&integer(e.index);
     case 'SELECT':return typeof e.nodeId==='string'&&typeof e.choiceId==='string';
     case 'ANSWER':return (e.missionId==='identity'||e.missionId==='mystery')&&integer(e.index)&&integer(e.option);
-    case 'MEMORY_READY':case 'MEMORY_RETRY':return integer(e.level)&&integer(e.attempt);
-    case 'MEMORY_PRESS':return integer(e.level)&&integer(e.attempt)&&integer(e.index)&&integer(e.cell);
+    case 'CIRCUIT_ROTATE':return integer(e.level)&&integer(e.attempt)&&integer(e.cell);
+    case 'CIRCUIT_TIMEOUT':case 'CIRCUIT_RETRY':case 'CIRCUIT_NEXT':return integer(e.level)&&integer(e.attempt);
     case 'MISSION_CONTINUE':return e.missionId==='identity'||e.missionId==='memory'||e.missionId==='mystery';
     case 'UNLOCK':return typeof e.code==='string'&&/^\d{6}$/.test(e.code);
     default:return false;

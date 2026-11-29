@@ -10,8 +10,6 @@ export function Reward(){
       <MissionTitle final/>
       <motion.div initial={{opacity:reduced?1:0,y:reduced?0:12}} animate={{opacity:1,y:0}} transition={{delay:reduced?0:.45}} className="space-y-6 rounded-2xl border border-[#e7a0ce]/30 bg-[#191523] px-4 py-6 text-center shadow-xl sm:px-7 sm:py-8">
         <div className="space-y-4">
-          <p className="text-xs font-semibold tracking-widest text-[#efa6d2] sm:text-sm">MISSION COMPLETE</p>
-          <h1 className="text-2xl font-bold text-white sm:text-3xl">¡MISIÓN COMPLETADA!</h1>
           <p className="text-xl font-bold text-[#efa6d2] sm:text-2xl">ERES EL MEJOR DE TODOS. ❤️</p>
           <p className="text-base leading-relaxed text-[#f0eaf2] sm:text-lg">No solo en los videojuegos, sino en todo lo que haces. Admiro muchísimo la persona que eres, tu manera de esforzarte, tus sueños, tus ganas de salir adelante y todo lo que haces con ese corazón tan bonito que tienes.</p>
         </div>

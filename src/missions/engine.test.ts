@@ -1,8 +1,23 @@
 import {describe,it,expect} from 'vitest';
-import {missionReducer,startMission,questions,sequences,vaultCode,missionOrder} from './engine';
+import {
+  circuitLevels,
+  evaluateCircuit,
+  missionOrder,
+  missionReducer,
+  questions,
+  startMission,
+  vaultCode,
+} from './engine';
 import {gameReducer,initialState,type GameState} from '../game/game';
 import {story} from '../data/story';
 import {restoreGame} from '../game/persistence';
+
+const levelSolutions: readonly (readonly [number,number][])[] = [
+  [[1,2],[4,2],[5,3]],
+  [[4,3],[5,1],[6,2],[10,1],[11,2]],
+  [[9,2],[5,3],[6,3],[2,2],[3,2]],
+];
+
 describe('missions',()=>{
   it('validates answers and disallows stale questions',()=>{
     let s=startMission('identity');
@@ -12,14 +27,29 @@ describe('missions',()=>{
     questions.identity.forEach((q,index)=>{s=missionReducer(s,{type:'ANSWER',missionId:'identity',index,option:q.correct});});
     expect(s.status).toBe('done');
   });
-  it('requires memory readiness and the correct ordered sequence',()=>{
+  it('validates circuit rotation, timeout/retry, and requires solved path before advancing',()=>{
     let s=startMission('memory');
-    expect(missionReducer(s,{type:'MEMORY_PRESS',level:0,attempt:0,index:0,cell:1})).toBe(s);
-    s=missionReducer(s,{type:'MEMORY_READY',level:0,attempt:0});
-    s=missionReducer(s,{type:'MEMORY_PRESS',level:0,attempt:0,index:0,cell:0});
-    expect(s).toMatchObject({mode:'failed'});
-    s=missionReducer(s,{type:'MEMORY_RETRY',level:0,attempt:0});
-    expect(s).toMatchObject({mode:'preview',attempt:1});
+    if(s.id!=='memory'||s.status!=='active') throw Error('Expected active circuit mission');
+    expect(evaluateCircuit(circuitLevels[0],s.rotations).solved).toBe(false);
+    expect(missionReducer(s,{type:'CIRCUIT_NEXT',level:0,attempt:0})).toBe(s);
+    expect(missionReducer(s,{type:'CIRCUIT_ROTATE',level:0,attempt:0,cell:0})).toBe(s);
+    expect(missionReducer(s,{type:'CIRCUIT_ROTATE',level:0,attempt:0,cell:8})).toBe(s);
+
+    s=missionReducer(s,{type:'CIRCUIT_TIMEOUT',level:0,attempt:0});
+    expect(s).toMatchObject({timedOut:true,attempt:0});
+    expect(missionReducer(s,{type:'CIRCUIT_ROTATE',level:0,attempt:0,cell:1})).toBe(s);
+    s=missionReducer(s,{type:'CIRCUIT_RETRY',level:0,attempt:0});
+    expect(s).toMatchObject({timedOut:false,attempt:1});
+
+    for(const [cell,turns] of levelSolutions[0]){
+      for(let t=0;t<turns;t++) s=missionReducer(s,{type:'CIRCUIT_ROTATE',level:0,attempt:1,cell});
+    }
+    if(s.id!=='memory'||s.status!=='active') throw Error('Expected active circuit mission');
+    expect(evaluateCircuit(circuitLevels[0],s.rotations).solved).toBe(true);
+    expect(missionReducer(s,{type:'CIRCUIT_TIMEOUT',level:0,attempt:1})).toBe(s);
+    expect(missionReducer(s,{type:'CIRCUIT_ROTATE',level:0,attempt:1,cell:1})).toBe(s);
+    s=missionReducer(s,{type:'CIRCUIT_NEXT',level:0,attempt:1});
+    expect(s).toMatchObject({id:'memory',status:'active',level:1,attempt:0});
   });
   it('requires all fragments in order',()=>{
     expect(vaultCode([])).toBeNull();
@@ -38,9 +68,11 @@ describe('missions',()=>{
     expect(gameReducer(s,{type:'MISSION_CONTINUE',missionId:'identity'})).toBe(s);
     questions.identity.forEach((q,index)=>{s=gameReducer(s,{type:'ANSWER',missionId:'identity',index,option:q.correct});});
     s=gameReducer(s,{type:'MISSION_CONTINUE',missionId:'identity'});chat('next');
-    sequences.forEach((sequence,level)=>{
-      s=gameReducer(s,{type:'MEMORY_READY',level,attempt:0});
-      sequence.forEach((cell,index)=>{s=gameReducer(s,{type:'MEMORY_PRESS',level,attempt:0,index,cell});});
+    levelSolutions.forEach((moves,level)=>{
+      for(const [cell,turns] of moves){
+        for(let t=0;t<turns;t++) s=gameReducer(s,{type:'CIRCUIT_ROTATE',level,attempt:0,cell});
+      }
+      s=gameReducer(s,{type:'CIRCUIT_NEXT',level,attempt:0});
     });
     s=gameReducer(s,{type:'MISSION_CONTINUE',missionId:'memory'});chat('next');
     questions.mystery.forEach((q,index)=>{s=gameReducer(s,{type:'ANSWER',missionId:'mystery',index,option:q.correct});});
