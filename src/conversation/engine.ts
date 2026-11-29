@@ -1,7 +1,8 @@
 import type { MissionId } from '../missions/engine';
 export type Destination = { kind: 'node'; id: string } | { kind: 'mission'; id: MissionId } | {kind:'vault'};
 export interface Choice { id: string; label: string; destination: Destination }
-export interface ConversationNode { messages: readonly string[]; choices: readonly Choice[] }
+export interface Contact { id:string; name:string; alias:string; status:string; initials:string }
+export interface ConversationNode { contact?:Contact; messages: readonly string[]; choices: readonly Choice[] }
 export type ConversationGraph = Readonly<Record<string, ConversationNode>>;
 export interface Message { id: string; sender: 'contact' | 'player'; text: string }
 export interface Conversation {
