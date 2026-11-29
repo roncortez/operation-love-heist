@@ -1,3 +1,15 @@
 # Operation Love Heist
 
-Prototipo web de narrativa interactiva y desafíos. Adaptación selectiva de [Glitch.exe](https://github.com/Mariyamalikho/Glitch.exe), con licencia MIT para el código reutilizado. No incluir datos personales ni códigos de canje en el repositorio.
+Prototipo web de narrativa interactiva y desafíos. Adaptación selectiva de [Glitch.exe](https://github.com/Mariyamalikho/Glitch.exe).
+
+## Desarrollo
+
+Requiere Node.js 22.12 o posterior.
+
+```sh
+npm install
+npm run dev
+npm run build
+```
+
+La primera versión incluye bienvenida, chat de demostración y navegación por estados. Las misiones, caja fuerte y recompensa definitiva están pendientes. El código reutilizado conserva su licencia MIT original (`LICENSE`). No incluir datos personales ni códigos de canje en este repositorio público.
