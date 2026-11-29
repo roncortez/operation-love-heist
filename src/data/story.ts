@@ -1,7 +1,7 @@
 import type {Contact,ConversationGraph} from '../conversation/engine';
-export const operatorContact={id:'rafa-vela',name:'Rafa Vela',alias:'EL OPERADOR',status:'Canal seguro',initials:'RV'} as const satisfies Contact;
+export const operatorContact={id:'tripa-seca',name:'',alias:'EL TRIPASECA',status:'Canal seguro',initials:'TS'} as const satisfies Contact;
 export const story = {
-  intro: {contact:operatorContact,messages:['Agente, ¿puedes leerme?','Soy El Operador. No me pagan lo suficiente como para poder resolver esta misión en solitario así que necesitamos refuerzos.','Tenemos una operación especial para ti.'],choices:[
+  intro: {contact:operatorContact,messages:['Agente, ¿puedes leerme?','Soy El TRIPASECA. No me pagan lo suficiente como para poder resolver esta misión en solitario así que necesitamos refuerzos.','Tenemos una operación especial para ti.'],choices:[
     {id:'who',label:'¿Quién eres?',destination:{kind:'node',id:'identity'}},
     {id:'listen',label:'Te escucho.',destination:{kind:'node',id:'ready'}},
   ]},
