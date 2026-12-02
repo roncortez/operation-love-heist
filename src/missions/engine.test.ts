@@ -20,9 +20,10 @@ const levelSolutions: readonly (readonly [number,number][])[] = [
 
 describe('missions',()=>{
   it('validates answers and disallows stale questions',()=>{
+    expect(questions.identity.some(q=>q.prompt.includes('02/05/2022')&&q.options[q.correct]==='Un aniversario')).toBe(true);
     let s=startMission('identity');
     expect(missionReducer(s,{type:'ANSWER',missionId:'identity',index:1,option:0})).toBe(s);
-    s=missionReducer(s,{type:'ANSWER',missionId:'identity',index:0,option:1});
+    s=missionReducer(s,{type:'ANSWER',missionId:'identity',index:0,option:0});
     expect(s).toMatchObject({error:true,index:0});
     questions.identity.forEach((q,index)=>{s=missionReducer(s,{type:'ANSWER',missionId:'identity',index,option:q.correct});});
     expect(s.status).toBe('done');
@@ -54,7 +55,7 @@ describe('missions',()=>{
   it('requires all fragments in order',()=>{
     expect(vaultCode([])).toBeNull();
     expect(vaultCode(['memory','identity','mystery'])).toBeNull();
-    expect(vaultCode(missionOrder)).toBe('251006');
+    expect(vaultCode(missionOrder)).toBe('020522');
   });
   it('completes the entire operation and restores it from the journal',()=>{
     let s:GameState=gameReducer(initialState,{type:'CONNECT'});
@@ -79,7 +80,7 @@ describe('missions',()=>{
     s=gameReducer(s,{type:'MISSION_CONTINUE',missionId:'mystery'});chat('vault');
     expect(s.phase).toBe('vault');
     expect(gameReducer(s,{type:'UNLOCK',code:'000000'})).toBe(s);
-    s=gameReducer(s,{type:'UNLOCK',code:'251006'});
+    s=gameReducer(s,{type:'UNLOCK',code:'020522'});
     expect(s.phase).toBe('reward');
     expect(restoreGame(JSON.stringify({version:1,events:s.journal}))).toEqual(s);
   });

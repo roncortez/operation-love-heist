@@ -13,6 +13,7 @@ import {
 import type {GameEvent} from '../game/game';
 import {MissionTitle} from '../components/MissionTitle';
 import {useGameAudio} from '../audio/GameAudio';
+import missionImage from '../assets/mission.jpg';
 
 const icons={identity:Fingerprint,memory:RadioTower,mystery:Search};
 const portCoords: Record<Direction,readonly [number,number]> = {
@@ -218,6 +219,10 @@ export function Mission({mission,dispatch}:{mission:MissionState;dispatch:Dispat
     completed.current=mission.status==='done';
   },[mission.status,play]);
   return <section className="space-y-5 p-4 sm:p-6">
+    <div className="relative overflow-hidden rounded-md border border-[#e7a0ce]/25 bg-black/40">
+      <img src={missionImage} alt="Escena de la misión" className="h-36 w-full object-cover object-center sm:h-44"/>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111c16]/90 via-transparent to-transparent" aria-hidden="true"/>
+    </div>
     <div className="mission-intro flex items-center gap-4"><div className="mission-icon"><Icon size={28} aria-hidden="true"/></div><div><p className="eyebrow">TRABAJO {detail.number} / {detail.location}</p><h1 className="text-2xl font-black uppercase tracking-tight">{detail.title}</h1></div></div>
     {mission.status==='done'?<div className="mission-success cinematic-success space-y-4 text-center">
       <CheckCircle2 className="mx-auto text-[var(--accent)]" size={42}/>

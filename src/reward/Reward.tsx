@@ -1,5 +1,6 @@
 import {motion,useReducedMotion} from 'framer-motion';
 import {MissionTitle} from '../components/MissionTitle';
+import rewardImage from '../assets/reward.jpg';
 const colors=['#e1b965','#c0d975','#f0f1e7','#db835c'];
 export function Reward(){
   const reduced=useReducedMotion();
@@ -8,6 +9,9 @@ export function Reward(){
     <div className="relative z-10 space-y-5">
       <p className="eyebrow text-[var(--gold)]">OPERACIÓN COMPLETADA</p>
       <MissionTitle final/>
+      <motion.div initial={{opacity:reduced?1:0,y:reduced?0:12}} animate={{opacity:1,y:0}} transition={{delay:reduced?0:.45}} className="overflow-hidden rounded-2xl border border-[#e7a0ce]/30 shadow-xl">
+        <img src={rewardImage} alt="Vice Beach al anochecer" className="h-48 w-full object-cover object-center sm:h-64"/>
+      </motion.div>
       <motion.div initial={{opacity:reduced?1:0,y:reduced?0:12}} animate={{opacity:1,y:0}} transition={{delay:reduced?0:.45}} className="space-y-6 rounded-2xl border border-[#e7a0ce]/30 bg-[#191523] px-4 py-6 text-center shadow-xl sm:px-7 sm:py-8">
         <div className="space-y-4">
           <p className="text-xl font-bold text-[#efa6d2] sm:text-2xl">ERES EL MEJOR DE TODOS. ❤️</p>

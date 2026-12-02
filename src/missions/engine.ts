@@ -1,13 +1,14 @@
 export type MissionId = 'identity' | 'memory' | 'mystery';
 export const missionOrder: readonly MissionId[] = ['identity','memory','mystery'];
 export const missionDetails = {
-  identity: {number:'01', title:'Verificación de identidad', fragment:'25', location:'Punto de encuentro'},
-  memory: {number:'02', title:'Infiltración del sistema', fragment:'10', location:'Centro de comunicaciones'},
-  mystery: {number:'03', title:'Descubrir al informante', fragment:'06', location:'Ubicación reservada'},
+  identity: {number:'01', title:'Verificación de identidad', fragment:'02', location:'Punto de encuentro'},
+  memory: {number:'02', title:'Infiltración del sistema', fragment:'05', location:'Centro de comunicaciones'},
+  mystery: {number:'03', title:'Descubrir al informante', fragment:'22', location:'Ubicación reservada'},
 } as const;
 type Question = { prompt:string; options:readonly string[]; correct:number; hint:string };
 export const questions: Record<'identity'|'mystery',readonly Question[]> = {
   identity:[
+    {prompt:'¿A qué te recuerda la fecha 02/05/2022?', options:['Un cumpleaños','Un aniversario','El Día del Escudo Nacional'],correct:1,hint:'Es una fecha muy especial que celebramos juntos.'},
     {prompt:'¿Qué hace un buen compañero de aventuras?', options:['Trabajar en equipo','Abandonar la misión','Ignorar al contacto'],correct:0,hint:'Un buen equipo nunca deja atrás a su compañero.'},
     {prompt:'¿Qué plan es mejor para desconectar?', options:['Una reunión interminable','Una aventura juntos','Revisar correos'],correct:1,hint:'Piensa en compartir tiempo, no en trabajar.'},
     {prompt:'¿Qué es lo más importante al resolver una misión?', options:['Rendirse','Adivinar sin pensar','Prestar atención'],correct:2,hint:'Observa las pistas.'},
